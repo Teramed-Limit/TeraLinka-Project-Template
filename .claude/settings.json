@@ -6,6 +6,28 @@
     "BASH_MAX_TIMEOUT_MS": "420000"
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/hooks/session-start.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/hooks/session-end.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -25,6 +47,17 @@
             "type": "command",
             "command": "# Prevent editing on main branch\n[ \"$(git branch --show-current)\" != \"main\" ] || { echo '{\"block\": true, \"message\": \"Cannot edit files on main branch. Create a feature branch first.\"}' >&2; exit 2; }",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "# Save important state before context compaction\nmkdir -p \"$CLAUDE_PROJECT_DIR/.claude/state\"\necho \"# Pre-Compact State Summary\" > \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\necho \"# Generated: $(date +%Y-%m-%d-%H:%M:%S)\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\necho \"\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\necho \"## Current Branch\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\ngit -C \"$CLAUDE_PROJECT_DIR\" branch --show-current >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\" 2>/dev/null\necho \"\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\necho \"## Modified Files\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\ngit -C \"$CLAUDE_PROJECT_DIR\" diff --name-only >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\" 2>/dev/null\necho \"\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\necho \"## Staged Files\" >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\"\ngit -C \"$CLAUDE_PROJECT_DIR\" diff --cached --name-only >> \"$CLAUDE_PROJECT_DIR/.claude/state/pre-compact-summary.md\" 2>/dev/null",
+            "timeout": 10
           }
         ]
       }
@@ -97,6 +130,16 @@
             "type": "command",
             "command": "# Build-check backend C# files\nif [[ \"$CLAUDE_TOOL_INPUT_FILE_PATH\" =~ ^backend/src/.*\\.cs$ ]]; then\n  echo '{\"feedback\": \"Checking C# build...\"}' >&2\n  cd \"$CLAUDE_PROJECT_DIR/backend\" && output=$(dotnet build --verbosity quiet 2>&1)\n  exit_code=$?\n  if [ $exit_code -eq 0 ]; then\n    echo '{\"feedback\": \"Backend build succeeded.\", \"suppressOutput\": true}'\n  else\n    errors=$(echo \"$output\" | grep -E \"error CS\" | head -20)\n    if [ -n \"$errors\" ]; then\n      echo '{\"feedback\": \"C# build errors:\"}' >&2\n      echo \"$errors\" >&2\n    fi\n  fi\n  exit 0\nfi",
             "timeout": 90
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "# Warn about console.log statements in frontend source files\nif [[ \"$CLAUDE_TOOL_INPUT_FILE_PATH\" =~ ^frontend/src/.*\\.(ts|tsx|js|jsx)$ ]] && ! [[ \"$CLAUDE_TOOL_INPUT_FILE_PATH\" =~ \\.test\\. ]]; then\n  count=$(grep -c 'console\\.log' \"$CLAUDE_PROJECT_DIR/$CLAUDE_TOOL_INPUT_FILE_PATH\" 2>/dev/null || echo 0)\n  if [ \"$count\" -gt 0 ]; then\n    echo \"{\\\"feedback\\\": \\\"Warning: $count console.log statement(s) found in $CLAUDE_TOOL_INPUT_FILE_PATH. Remember to remove before commit.\\\"}\" >&2\n  fi\n  exit 0\nfi",
+            "timeout": 5
           }
         ]
       }

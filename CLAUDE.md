@@ -15,6 +15,7 @@
 - **表單**: React Hook Form + Zod
 - **多語系**: react-i18next
 - **表格**: TanStack-Table
+- **E2E 測試**: Playwright
 
 ### Backend (`/backend`)
 
@@ -43,6 +44,7 @@
 - `frontend/src/locales/` - i18n 翻譯檔
 - `frontend/src/utils/` - 工具函數
 - `frontend/src/types/` - TypeScript 型別
+- `frontend/e2e/` - E2E 測試 (Playwright)
 
 ### Backend (Clean Architecture)
 
@@ -162,11 +164,14 @@ return <ItemList items={data.items} />;
 
 ```bash
 cd frontend
-yarn run dev          # 啟動開發伺服器
-yarn run build        # 建置生產版本
-yarn run test         # 執行測試
-yarn run lint         # ESLint 檢查
-yarn run typecheck    # TypeScript 型別檢查
+yarn run dev                  # 啟動開發伺服器
+yarn run build                # 建置生產版本
+yarn run test                 # 執行單元測試
+yarn run lint                 # ESLint 檢查
+yarn run typecheck            # TypeScript 型別檢查
+npx playwright test           # 執行 E2E 測試
+npx playwright test --headed  # 執行 E2E 測試（顯示瀏覽器）
+npx playwright show-report    # 檢視測試報告
 ```
 
 ### Backend
@@ -200,25 +205,74 @@ gh pr create                           # 建立 PR
 | UI 設計審查    | `web-design-guidelines`        |
 | 表格           | `tanstack-table`               |
 | 多語系         | `i18n-patterns`                |
-| 前端測試       | `testing-frontend`             |
+| 前端單元測試   | `testing-frontend`             |
+| **E2E 測試**   | **使用 `/e2e` command**        |
 | API 端點開發   | `building-aspnet-apis`         |
 | 資料庫操作     | `using-efcore-patterns`        |
 | 架構問題       | `designing-clean-architecture` |
 | 後端測試       | `testing-backend-code`         |
 | 輸入驗證       | `fluentvalidation-patterns`    |
 | 日誌記錄       | `serilog-patterns`             |
+| **TDD 開發**   | **`tdd-workflow`**             |
+| **安全審查**   | **`security-review`**          |
+| **品質驗證**   | **`verification-loop`**        |
+| **上下文管理** | **`strategic-compact`**        |
 
 ---
 
 ## Agent 說明
 
-| Agent              | 用途                                               |
-| ------------------ | -------------------------------------------------- |
-| `front-developer`  | 前端開發：自動處理元件、資料取得、i18n、測試       |
-| `backend-developer`| 後端開發：自動處理 API、資料存取、驗證、日誌、測試 |
-| `code-reviewer`    | 程式碼審查：檢查品質、安全性、最佳實踐             |
+| Agent                   | 用途                                                  | 模型 |
+| ----------------------- | ----------------------------------------------------- | ---- |
+| `front-developer`       | 前端開發：自動處理元件、資料取得、i18n、測試         | sonnet |
+| `backend-developer`     | 後端開發：自動處理 API、資料存取、驗證、日誌、測試   | sonnet |
+| `code-reviewer`         | 程式碼審查：檢查品質、安全性、最佳實踐               | sonnet |
+| **`planner`**           | **計畫制定：複雜功能的分階段實作計畫（唯讀）**       | **opus** |
+| **`architect`**         | **架構設計：系統設計決策與技術選型（唯讀）**         | **opus** |
+| **`tdd-guide`**         | **TDD 工作流：測試先行開發，確保 80%+ 覆蓋率**       | **sonnet** |
+| **`security-reviewer`** | **安全審查：OWASP Top 10 漏洞檢測**                  | **sonnet** |
+| **`build-error-resolver`** | **建置修復：快速修復 TypeScript 與 C# 建置錯誤**  | **sonnet** |
+| **`e2e-runner`**        | **E2E 測試：Playwright 瀏覽器自動化測試**            | **sonnet** |
 
 Agent 會根據任務自動載入相關 Skills，無需手動指定。
+
+### 新增 Commands
+
+#### 開發工作流
+
+| Command | 用途 |
+|---------|------|
+| `/plan` | 制定實作計畫（呼叫 planner agent） |
+| `/tdd` | TDD 工作流（測試優先開發） |
+| **`/orchestrate`** | **多 Agent 自動化工作流（feature/bugfix/refactor/security）** |
+| `/verify` | 全面品質驗證（build + types + lint + tests + security） |
+| `/build-fix` | 修復建置錯誤 |
+| `/security` | 安全審查（呼叫 security-reviewer agent） |
+| **`/e2e`** | **E2E 測試生成與執行（呼叫 e2e-runner agent）** |
+| `/test-coverage` | 測試覆蓋率分析 |
+| `/refactor-clean` | 安全移除死程式碼 |
+
+#### 知識管理
+
+| Command | 用途 |
+|---------|------|
+| **`/skill-create`** | **從 git history 自動提取團隊慣例並生成 SKILL** |
+| `/learn` | 從當前 session 手動提取可重用模式 |
+
+#### Session 管理
+
+| Command | 用途 |
+|---------|------|
+| `/sessions` | Session 管理（list/load/alias/info） |
+| `/checkpoint` | 工作進度檢查點 |
+
+#### 文件自動化
+
+| Command | 用途 |
+|---------|------|
+| `/update-docs` | 同步 package.json/.csproj 到 README |
+| `/update-codemaps` | 生成架構文件（token-lean） |
+| `/checkpoint` | 建立/驗證工作檢查點 |
 
 ---
 
