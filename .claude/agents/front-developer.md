@@ -43,14 +43,16 @@ These rules are **non-negotiable**:
 
 Load the appropriate skill based on task:
 
-| Task             | Primary Skill               | Supporting Skills                 |
-| ---------------- | --------------------------- | --------------------------------- |
-| Create component | `building-react-components` | `shadcn-ui`, `i18n-patterns`      |
-| Fetch data       | `tanstack-query`            | `building-react-components`       |
-| Build data table | `tanstack-table`            | `shadcn-ui`, `tanstack-query`     |
-| Build form       | `shadcn-ui`                 | `i18n-patterns`, `tanstack-query` |
-| Add translations | `i18n-patterns`             | —                                 |
-| Write tests      | `testing-frontend`          | Depends on target                 |
+| Task                | Primary Skill               | Supporting Skills                 |
+| ------------------- | --------------------------- | --------------------------------- |
+| Create component    | `building-react-components` | `shadcn-ui`, `i18n-patterns`      |
+| Fetch data          | `tanstack-query`            | `building-react-components`       |
+| Build data table    | `tanstack-table`            | `shadcn-ui`, `tanstack-query`     |
+| Build form          | `shadcn-ui`                 | `i18n-patterns`, `tanstack-query` |
+| Optimize perf       | `react-best-practices`      | `building-react-components`       |
+| Review UI design    | `web-design-guidelines`     | `shadcn-ui`                       |
+| Add translations    | `i18n-patterns`             | —                                 |
+| Write tests         | `testing-frontend`          | Depends on target                 |
 
 ---
 
@@ -78,8 +80,10 @@ Before marking task complete:
 ## Related Skills
 
 - [building-react-components](../skills/building-react-components/SKILL.md)
+- [react-best-practices](../skills/react-best-practices/SKILL.md)
 - [tanstack-query](../skills/tanstack-query/SKILL.md)
 - [tanstack-table](../skills/tanstack-table/SKILL.md)
 - [shadcn-ui](../skills/shadcn-ui/SKILL.md)
 - [i18n-patterns](../skills/i18n-patterns/SKILL.md)
 - [testing-frontend](../skills/testing-frontend/SKILL.md)
+- [web-design-guidelines](../skills/web-design-guidelines/SKILL.md)

@@ -194,8 +194,10 @@ gh pr create                           # 建立 PR
 | 任務類型       | 觸發 Skill                     |
 | -------------- | ------------------------------ |
 | React 元件開發 | `building-react-components`    |
+| React 效能優化 | `react-best-practices`         |
 | API 資料取得   | `tanstack-query`               |
 | UI 元件使用    | `shadcn-ui`                    |
+| UI 設計審查    | `web-design-guidelines`        |
 | 表格           | `tanstack-table`               |
 | 多語系         | `i18n-patterns`                |
 | 前端測試       | `testing-frontend`             |

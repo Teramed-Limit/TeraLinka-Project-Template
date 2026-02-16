@@ -9,14 +9,15 @@ description: Guides React 18+ component development with TypeScript, custom hook
 
 ## Quick Reference
 
-| 任務           | 參考                                 |
-| -------------- | ------------------------------------ |
-| 元件結構與命名 | [本文件](#元件結構)                  |
-| Custom Hooks   | [本文件](#custom-hooks)              |
-| 狀態管理決策   | [本文件](#狀態管理)                  |
-| UI 狀態處理    | [本文件](#ui-狀態處理)               |
-| 完整程式碼範例 | [examples.md](examples.md)           |
-| 反模式與修正   | [anti-patterns.md](anti-patterns.md) |
+| 任務           | 參考                                                   |
+| -------------- | ------------------------------------------------------ |
+| 元件結構與命名 | [本文件](#元件結構)                                    |
+| Custom Hooks   | [本文件](#custom-hooks)                                |
+| 狀態管理決策   | [本文件](#狀態管理)                                    |
+| UI 狀態處理    | [本文件](#ui-狀態處理)                                 |
+| 進階組合模式   | [composition-patterns.md](composition-patterns.md)     |
+| 完整程式碼範例 | [examples.md](examples.md)                             |
+| 反模式與修正   | [anti-patterns.md](anti-patterns.md)                   |
 
 ---
 
@@ -283,6 +284,42 @@ function UserList() {
   );
 }
 ```
+
+---
+
+## 進階組合模式 (Vercel Composition Patterns)
+
+> 來源：Vercel Engineering — 適用於大型元件庫與複雜 UI 架構
+
+當元件出現以下情況時，參考 [composition-patterns.md](composition-patterns.md) 的完整指南：
+
+| 情境 | 適用模式 |
+| --- | --- |
+| Boolean props 過多 | Compound Components + Explicit Variants |
+| 狀態被困在元件內部 | Lift State to Provider |
+| 多處需要相同元件但不同資料源 | Context Interface (state/actions/meta) |
+| render props 難以維護 | Children Composition |
+
+### 核心原則
+
+1. **組合優於配置** — 讓使用者組合元件，而非傳入 boolean props
+2. **狀態提升到 Provider** — state 不應被困在元件內，Provider 是唯一知道 state 實作的地方
+3. **組合內部元件** — 子元件透過 Context 存取共享狀態
+4. **顯式變體** — 建立 `ThreadComposer`、`EditComposer`，而非 `Composer` + `isThread`
+
+### 個別規則
+
+詳細規則與程式碼範例位於 `rules/composition/` 目錄：
+
+- `architecture-avoid-boolean-props.md` — 避免 boolean props 造成指數級複雜度
+- `architecture-compound-components.md` — 使用 Compound Components 搭配共享 Context
+- `state-lift-state.md` — 將狀態提升到 Provider 元件
+- `state-context-interface.md` — 定義泛用 Context Interface (state/actions/meta)
+- `state-decouple-implementation.md` — UI 與狀態實作解耦
+- `patterns-explicit-variants.md` — 建立顯式變體元件
+- `patterns-children-over-render-props.md` — 使用 children 取代 render props
+
+> **⚠️ React 19+**: `react19-no-forwardref.md` 規則僅適用於 React 19+。目前專案使用 React 18，暫不適用。
 
 ---
 

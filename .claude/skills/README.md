@@ -6,7 +6,7 @@
 
 | Agent | 說明 |
 | ----- | ---- |
-| [front-developer](../agents/front-developer.md) | 整合 6 個前端技能的 Senior React 開發者 Agent |
+| [front-developer](../agents/front-developer.md) | 整合 8 個前端技能的 Senior React 開發者 Agent |
 | [code-reviewer](../agents/code-reviewer.md) | 程式碼審查 Agent |
 
 ## 技能列表
@@ -15,12 +15,14 @@
 
 | 技能 | 說明 |
 | --- | --- |
-| [building-react-components](./building-react-components/SKILL.md) | React 18+ 元件模式、Hooks、狀態管理 |
+| [building-react-components](./building-react-components/SKILL.md) | React 18+ 元件模式、Hooks、狀態管理、進階組合模式 |
+| [react-best-practices](./react-best-practices/SKILL.md) | React 效能優化最佳實踐（Vercel Engineering） |
 | [tanstack-query](./tanstack-query/SKILL.md) | TanStack Query (React Query) 資料取得模式 |
 | [tanstack-table](./tanstack-table/SKILL.md) | TanStack Table 資料表格模式 |
 | [shadcn-ui](./shadcn-ui/SKILL.md) | Shadcn UI 元件與 Tailwind CSS 使用 |
 | [i18n-patterns](./i18n-patterns/SKILL.md) | react-i18next 多語系實作 |
 | [testing-frontend](./testing-frontend/SKILL.md) | Vitest + React Testing Library 測試模式 |
+| [web-design-guidelines](./web-design-guidelines/SKILL.md) | Web UI 設計準則審查 |
 
 ### Backend (ASP.NET Core)
 
@@ -41,6 +43,13 @@
 4. **tanstack-query** - 前端 API 呼叫
 5. **react-patterns** - 元件開發
 6. **shadcn-ui** - UI 實作
+7. **react-best-practices** - 效能優化檢查
+
+### 效能優化
+
+1. **react-best-practices** - 識別效能問題與最佳實踐
+2. **building-react-components** - 元件組合模式優化
+3. **web-design-guidelines** - UI 設計準則審查
 
 ### 建立表單
 

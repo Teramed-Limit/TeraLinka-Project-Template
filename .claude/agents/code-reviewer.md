@@ -215,8 +215,10 @@ await context.Users.FindAsync(id);  // Good - async
 ## Integration with Skills
 
 - **react-patterns**: Component structure, state management
+- **react-best-practices**: Performance optimization patterns
 - **tanstack-query**: Query/mutation patterns
 - **shadcn-ui**: UI component usage
+- **web-design-guidelines**: UI design compliance
 - **aspnet-core**: API patterns
 - **efcore-patterns**: Database access
 - **clean-architecture**: Layer violations
